@@ -37,12 +37,12 @@ for (const lang of ["en","pt","es","fr","de"]) {
   assert.equal(doc.documentElement.lang,lang==="pt"?"pt-BR":lang);
   assert.equal(picker.value,lang);
   assert(labelElements.every((el)=>el.textContent.length>0), "All visible labels translated "+lang);
-  const suffix=lang==="en"?"/discovery/":"/"+lang+"/discovery/";
-  assert(localizedLinks.every((link)=>link.href.endsWith(suffix)), "Locale-specific Discovery link "+lang);
+  const discoveryUrl = "https://ziontechgroup.com" + (lang === "pt" ? "/discovery/" : "/" + lang + "/discovery/");
+  assert(localizedLinks.every((link)=>link.href === discoveryUrl), "Canonical Discovery URL for "+lang);
   picker.value="en";
   picker.handlers.change();
   assert.equal(doc.documentElement.lang,"en","Switching locale must update document language");
-  assert(localizedLinks.every((link)=>link.href.endsWith("/discovery/")));
+  assert(localizedLinks.every((link)=>link.href === "https://ziontechgroup.com/en/discovery/"), "Switching to English must open the English questionnaire");
 }
 
 const inputs={};
